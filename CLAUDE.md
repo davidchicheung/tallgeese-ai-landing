@@ -83,6 +83,14 @@ The site is published in the languages listed in `frontend/lib/locales.json` and
 - **Text in code**: strings that are not in Sanity (header, footer, video card) are in `frontend/lib/dictionary.ts`.
 - Blog posts are written in the default language only.
 
+### Analytics
+
+The live site counts visits with Google Analytics 4 (`GA_ID` in `frontend/lib/analytics.ts`). `frontend/components/analytics.tsx`, in the root layout, loads the tag from an effect and renders nothing.
+
+- **Where it runs**: only on `www.tallgeese.ai` and `tallgeese.ai`, and never inside a frame (the Studio's preview). `NEXT_PUBLIC_ANALYTICS_TEST=1` turns it on locally; those visits count for real.
+- **Consent**: none is asked, by the owner's decision. Every visitor is counted, and the site has no cookie banner or opt-out.
+- **Events**: call `track(name, details)` from `frontend/lib/analytics.ts`; it does nothing when the tag is not loaded. Sent today: `installer_download` (any link to `/download/...`, with `brand` and `platform`), `generate_lead` (contact form sent), `newsletter_signup`, `video_start` (video card played).
+
 ### Frontend Path Aliases
 
 The frontend uses `@/*` mapped to the `frontend/` root (configured in `tsconfig.json`).

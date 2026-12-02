@@ -13,6 +13,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { toast } from "sonner";
+import { track } from "@/lib/analytics";
 import { useCallback } from "react";
 import { Loader2 } from "lucide-react";
 import { stegaClean } from "next-sanity";
@@ -68,6 +69,7 @@ export default function FormNewsletter({
 
         if (response.ok) {
           toast(successMessage);
+          track("newsletter_signup");
           form.reset();
         } else {
           toast.error(result.error);
