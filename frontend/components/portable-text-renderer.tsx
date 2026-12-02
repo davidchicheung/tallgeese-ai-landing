@@ -1,6 +1,6 @@
 import { PortableText, PortableTextProps } from "@portabletext/react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { YouTubeEmbed } from "@next/third-parties/google";
 import { Highlight, themes } from "prism-react-renderer";
 import { CopyButton } from "@/components/ui/copy-button";

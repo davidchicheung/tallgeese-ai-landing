@@ -1,5 +1,5 @@
 import Logo from "@/components/logo";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import PortableTextRenderer from "@/components/portable-text-renderer";
 import { ModeToggle } from "@/components/menu-toggle";
 import { fetchSanitySettings, fetchSanityNavigation } from "@/sanity/lib/fetch";

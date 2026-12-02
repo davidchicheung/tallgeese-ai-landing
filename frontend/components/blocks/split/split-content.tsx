@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import PortableTextRenderer from "@/components/portable-text-renderer";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import TagLine from "@/components/ui/tag-line";
 import { createElement } from "react";
 import { PAGE_QUERY_RESULT } from "@/sanity.types";
