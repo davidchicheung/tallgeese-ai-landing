@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Play } from "lucide-react";
+import { track } from "@/lib/analytics";
 
 type GridVideoPlayerProps = {
   id: string;
@@ -58,7 +59,14 @@ export default function GridVideoPlayer({
       {/* The whole picture is the button, not only the round mark in its middle. */}
       <button
         type="button"
-        onClick={() => setPlaying(true)}
+        onClick={() => {
+          setPlaying(true);
+          track("video_start", {
+            video_title: title,
+            video_url: `https://www.youtube.com/watch?v=${id}`,
+            video_provider: "youtube",
+          });
+        }}
         aria-label={playLabel}
         className="absolute inset-0 grid cursor-pointer place-items-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >

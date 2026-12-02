@@ -18,6 +18,14 @@ const en = {
   watchOnYouTube: (title: string) =>
     `Watch "${title}" on YouTube, opens in a new tab`,
   learnMore: "Learn More",
+  // The cookie question, and the footer's way back to it.
+  cookies: {
+    message:
+      "We use Google Analytics cookies to see how visitors use this site. Is that OK?",
+    accept: "Accept",
+    decline: "Decline",
+    settings: "Cookie settings",
+  },
   // The contact form's messages when a field is left empty or filled in wrongly.
   form: {
     firstNameRequired: "First name is required",
@@ -48,6 +56,13 @@ const dictionaries: Record<string, typeof en> = {
     watchOnYouTube: (title: string) =>
       `在 YouTube 觀看「${title}」，將於新分頁開啟`,
     learnMore: "了解更多",
+    cookies: {
+      message:
+        "我們使用 Google Analytics Cookie 了解訪客如何使用本網站，您同意嗎？",
+      accept: "接受",
+      decline: "拒絕",
+      settings: "Cookie 設定",
+    },
     form: {
       firstNameRequired: "請輸入名字",
       lastNameRequired: "請輸入姓氏",

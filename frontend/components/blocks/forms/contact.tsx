@@ -17,6 +17,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { toast } from "sonner";
+import { track } from "@/lib/analytics";
 import { useCallback } from "react";
 import { Loader2, Mail } from "lucide-react";
 import { stegaClean } from "next-sanity";
@@ -91,6 +92,7 @@ export default function FormContact({
 
         if (response.ok) {
           toast(successMessage);
+          track("generate_lead", { form: "contact" });
           form.reset();
         } else {
           toast.error(result.error);

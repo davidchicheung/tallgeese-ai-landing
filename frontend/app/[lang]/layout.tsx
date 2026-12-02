@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { notFound } from "next/navigation";
 import { LOCALES, htmlLang, isLanguage } from "@/lib/i18n";
+import { Analytics } from "@/components/analytics";
 
 const isProduction = process.env.NEXT_PUBLIC_SITE_ENV === "production";
 
@@ -64,7 +65,7 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <Analytics lang={lang}>{children}</Analytics>
         </ThemeProvider>
         <Toaster position="top-center" richColors />
       </body>
