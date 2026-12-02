@@ -5,7 +5,6 @@ import { ModeToggle } from "@/components/menu-toggle";
 import { fetchSanitySettings, fetchSanityNavigation } from "@/sanity/lib/fetch";
 import { DEFAULT_LANGUAGE, localePath } from "@/lib/i18n";
 import { dictionary } from "@/lib/dictionary";
-import { CookieSettingsButton } from "@/components/analytics";
 
 export default async function Footer({
   lang = DEFAULT_LANGUAGE,
@@ -100,10 +99,7 @@ export default async function Footer({
                 </span>
               )}
             </div>
-            <div className="flex items-center gap-4">
-              <CookieSettingsButton lang={lang} />
-              <ModeToggle />
-            </div>
+            <ModeToggle />
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 // Google Analytics for the live site. The tag is loaded by
-// components/analytics.tsx, which also asks visitors who must be asked.
+// components/analytics.tsx.
 
 // The website's stream in the "Tallgeese Website" property. Not a secret: it is
 // in the page of every site that uses Google Analytics.
@@ -19,18 +19,6 @@ export function analyticsOn(): boolean {
   );
 }
 
-// Where a visitor's answer to the cookie question is kept, in their browser.
-export const CHOICE_KEY = "tgs-analytics";
-
-// Countries whose visitors are asked before any analytics cookie is set: the
-// European Union, the rest of the European Economic Area, the United Kingdom
-// and Switzerland.
-export const CONSENT_COUNTRIES = new Set([
-  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU",
-  "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES",
-  "SE", "IS", "LI", "NO", "GB", "CH",
-]);
-
 declare global {
   interface Window {
     dataLayer?: unknown[];
@@ -39,8 +27,7 @@ declare global {
 }
 
 // Notes something a visitor did (a download, a form sent, a video played).
-// Does nothing until the tag is loaded, so nothing is kept for a visitor who
-// declined or has not answered.
+// Does nothing where the tag is not loaded.
 export function track(
   event: string,
   details: Record<string, string | number | undefined> = {},

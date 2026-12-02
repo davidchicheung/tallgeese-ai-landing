@@ -85,10 +85,10 @@ The site is published in the languages listed in `frontend/lib/locales.json` and
 
 ### Analytics
 
-The live site counts visits with Google Analytics 4 (`GA_ID` in `frontend/lib/analytics.ts`). `frontend/components/analytics.tsx`, in the root layout, loads the tag and owns the cookie question.
+The live site counts visits with Google Analytics 4 (`GA_ID` in `frontend/lib/analytics.ts`). `frontend/components/analytics.tsx`, in the root layout, loads the tag from an effect and renders nothing.
 
 - **Where it runs**: only on `www.tallgeese.ai` and `tallgeese.ai`, and never inside a frame (the Studio's preview). `NEXT_PUBLIC_ANALYTICS_TEST=1` turns it on locally; those visits count for real.
-- **Consent**: `/api/consent-region` says whether the visitor's country (from Vercel) is one where the question comes first (`CONSENT_COUNTRIES`). Those visitors load nothing from Google until they accept. Everyone else is counted from the first page, and can decline under "Cookie settings" in the footer. The answer is kept in the browser's local storage.
+- **Consent**: none is asked, by the owner's decision. Every visitor is counted, and the site has no cookie banner or opt-out.
 - **Events**: call `track(name, details)` from `frontend/lib/analytics.ts`; it does nothing when the tag is not loaded. Sent today: `installer_download` (any link to `/download/...`, with `brand` and `platform`), `generate_lead` (contact form sent), `newsletter_signup`, `video_start` (video card played).
 
 ### Frontend Path Aliases

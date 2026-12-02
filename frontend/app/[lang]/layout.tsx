@@ -65,8 +65,9 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Analytics lang={lang}>{children}</Analytics>
+          {children}
         </ThemeProvider>
+        <Analytics />
         <Toaster position="top-center" richColors />
       </body>
     </html>
