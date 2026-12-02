@@ -14,7 +14,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button, buttonVariants } from "@/components/ui/button";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { cn } from "@/lib/utils";
 import Logo from "@/components/logo";
 import { useState } from "react";

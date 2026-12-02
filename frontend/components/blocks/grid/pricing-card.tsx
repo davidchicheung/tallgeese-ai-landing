@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { Badge } from "@/components/ui/badge";
 import { Check } from "lucide-react";
 import { PAGE_QUERY_RESULT, ColorVariant } from "@/sanity.types";

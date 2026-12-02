@@ -83,6 +83,10 @@ The site is published in the languages listed in `frontend/lib/locales.json` and
 - **Text in code**: strings that are not in Sanity (header, footer, video card) are in `frontend/lib/dictionary.ts`.
 - Blog posts are written in the default language only.
 
+### Links
+
+Components that link to an address from Sanity (buttons, menus, rich text) import `Link` from `frontend/components/site-link.tsx`, not from `next/link`. It is `next/link` except for `/download/...`, which it renders as a plain `<a>`: those addresses redirect to an installer on another domain, and `next/link` would fetch them in the background on every page view.
+
 ### Analytics
 
 The live site counts visits with Google Analytics 4 (`GA_ID` in `frontend/lib/analytics.ts`). `frontend/components/analytics.tsx`, in the root layout, loads the tag from an effect and renders nothing.
